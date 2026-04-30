@@ -1,0 +1,53 @@
+type User @table {
+  displayName: String!
+  email: String
+  photoUrl: String
+  createdAt: Timestamp!
+}
+
+type LegalTopic @table {
+  name: String!
+  description: String
+  createdAt: Timestamp!
+}
+
+type LegalArticle @table {
+  title: String!
+  content: String!
+  keywords: [String]
+  sourceUrl: String
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  topic: LegalTopic
+}
+
+type SavedArticle @table(key: ["user", "article"]) {
+  user: User!
+  article: LegalArticle!
+  createdAt: Timestamp!
+}
+
+type LegalAidOrganization @table {
+  name: String!
+  address: String!
+  contactNumber: String!
+  website: String
+  servicesOffered: [String]
+  createdAt: Timestamp!
+}
+
+type Question @table {
+  text: String!
+  isAnswered: Boolean!
+  answer: String
+  createdAt: Timestamp!
+  user: User
+}
+
+type Feedback @table {
+  type: String!
+  message: String!
+  relatedArticleId: UUID
+  createdAt: Timestamp!
+  user: User
+}

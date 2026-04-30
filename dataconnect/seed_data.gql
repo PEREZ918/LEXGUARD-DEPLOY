@@ -1,0 +1,49 @@
+mutation SeedData @transaction @auth(level: PUBLIC, insecureReason: "This is seed data and can be public.") {
+  legalTopic_insertMany(data: [
+    {
+      id: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      name: "Family Law",
+      description: "Information and resources related to family legal matters.",
+      createdAt: "2023-01-01T00:00:00Z"
+    },
+    {
+      id: "b2c3d4e5-f6a7-8901-2345-67890abcdef0",
+      name: "Criminal Law",
+      description: "Details about criminal offenses and defense strategies.",
+      createdAt: "2023-01-02T00:00:00Z"
+    }
+  ])
+  legalArticle_insertMany(data: [
+    {
+      id: "c3d4e5f6-a7b8-9012-3456-7890abcdef12",
+      title: "Understanding Divorce Proceedings",
+      content: "This article provides a comprehensive guide to divorce in the US.",
+      keywords: ["divorce", "family law", "legal process"],
+      sourceUrl: "https://example.com/divorce-guide",
+      createdAt: "2023-01-10T10:00:00Z",
+      updatedAt: "2023-01-10T10:00:00Z",
+      topicId: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+    },
+    {
+      id: "d4e5f6a7-b8c9-0123-4567-890abcdef123",
+      title: "Your Rights When Arrested",
+      content: "An overview of legal rights for individuals facing arrest.",
+      keywords: ["arrested", "criminal law", "rights"],
+      sourceUrl: "https://example.com/arrest-rights",
+      createdAt: "2023-01-15T11:00:00Z",
+      updatedAt: "2023-01-15T11:00:00Z",
+      topicId: "b2c3d4e5-f6a7-8901-2345-67890abcdef0"
+    }
+  ])
+  legalAidOrganization_insertMany(data: [
+    {
+      id: "e5f6a7b8-c9d0-1234-5678-90abcdef1234",
+      name: "Community Legal Services",
+      address: "123 Main St, Anytown, USA",
+      contactNumber: "555-123-4567",
+      website: "https://communitylegal.org",
+      servicesOffered: ["Family Law", "Housing", "Employment"],
+      createdAt: "2023-02-01T09:00:00Z"
+    }
+  ])
+}
